@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orkney Trip Companion</title>
+<meta name="description" content="A simple mobile guide to eating, seeing, travelling and finding useful spots around Orkney.">
+<meta name="theme-color" content="#0f5e8c">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <header class="app-header">
+    <div class="header-top">
+      <h1>🌊 Orkney Trip Companion</h1>
+      <button id="simpleModeToggle" class="simple-toggle" aria-pressed="false">
+        <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        <span class="toggle-label">Simple Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- MAP -->
+    <section class="app-section active" data-section="map">
+      <div id="leafletMap" class="map-container"></div>
+      <div class="map-legend">
+        <span><span class="legend-dot" style="background:#d9622b"></span>Food</span>
+        <span><span class="legend-dot" style="background:#8a63a8"></span>Attractions</span>
+        <span><span class="legend-dot" style="background:#0f5e8c"></span>Travel</span>
+        <span><span class="legend-dot" style="background:#5c6167"></span>Useful</span>
+        <span><span class="legend-dot" style="background:#b58c1f"></span>Accommodation</span>
+      </div>
+    </section>
+
+    <!-- EAT -->
+    <section class="app-section" data-section="eat">
+      <div class="section-heading">
+        <h2>Eat</h2>
+        <p>Cafés, pubs, restaurants and quick bites around Orkney.</p>
+      </div>
+      <div class="section-toolbar">
+        <input type="search" class="search-box" data-target="eat" placeholder="Search Orkney">
+        <div class="chip-row" data-chips="eat"></div>
+      </div>
+      <div class="card-list" id="list-eat"></div>
+    </section>
+
+    <!-- SEE -->
+    <section class="app-section" data-section="see">
+      <div class="section-heading">
+        <h2>See</h2>
+        <p>Historic sites, views, walks and things to do.</p>
+      </div>
+      <div class="section-toolbar">
+        <input type="search" class="search-box" data-target="see" placeholder="Search Orkney">
+        <div class="chip-row" data-chips="see"></div>
+      </div>
+      <div class="card-list" id="list-see"></div>
+    </section>
+
+    <!-- TRAVEL -->
+    <section class="app-section" data-section="travel">
+      <div class="section-heading">
+        <h2>Travel</h2>
+        <p>Ferries, flights and getting around.</p>
+      </div>
+      <div class="quick-actions">
+        <button class="quick-action-btn" data-chip="to-orkney" data-chiplabel="Getting to Orkney">
+          <span class="qa-icon">⛴️</span>
+          <span class="qa-text"><strong>I need to get to Orkney</strong><span>Ferries and flights in</span></span>
+        </button>
+        <button class="quick-action-btn" data-chip="around" data-chiplabel="Getting around">
+          <span class="qa-icon">🚗</span>
+          <span class="qa-text"><strong>I'm already in Orkney</strong><span>Car, bus, taxi, cycling</span></span>
+        </button>
+        <button class="quick-action-btn" data-chip="island" data-chiplabel="Island travel">
+          <span class="qa-icon">🏝️</span>
+          <span class="qa-text"><strong>I want to visit another island</strong><span>Inter-island ferries & flights</span></span>
+        </button>
+      </div>
+      <div class="section-toolbar">
+        <input type="search" class="search-box" data-target="travel" placeholder="Search Orkney">
+        <div class="chip-row" data-chips="travel"></div>
+      </div>
+      <div class="card-list" id="list-travel"></div>
+    </section>
+
+    <!-- USEFUL -->
+    <section class="app-section" data-section="useful">
+      <div class="section-heading">
+        <h2>Useful</h2>
+        <p>Practical local spots — toilets, parking, pharmacies and more.</p>
+      </div>
+      <div class="section-toolbar">
+        <input type="search" class="search-box" data-target="useful" placeholder="Search Orkney">
+        <div class="chip-row" data-chips="useful"></div>
+      </div>
+      <div class="card-list" id="list-useful"></div>
+    </section>
+
+    <!-- ADD -->
+    <section class="app-section" data-section="add">
+      <div class="form-wrap">
+        <div class="form-intro">
+          <h2>Add a Place</h2>
+          <p>Found somewhere good in Orkney? Add it here and it will appear in the app.</p>
+        </div>
+
+        <form id="addSpotForm">
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input type="text" id="f-name" required placeholder="e.g. The Old Byre Café">
+          </div>
+
+          <div class="field">
+            <label>Type</label>
+            <div class="pill-select" data-pill-group="type">
+              <div class="pill-option selected" data-value="Food">Food</div>
+              <div class="pill-option" data-value="Attraction">Attraction</div>
+              <div class="pill-option" data-value="Travel">Travel</div>
+              <div class="pill-option" data-value="Useful">Useful</div>
+              <div class="pill-option" data-value="Accommodation">Accommodation</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-area">Area / island</label>
+            <select id="f-area" required>
+              <option value="">Choose an area…</option>
+              <option>Kirkwall</option>
+              <option>Stromness</option>
+              <option>St Margaret's Hope</option>
+              <option>Birsay</option>
+              <option>Finstown</option>
+              <option>Harray</option>
+              <option>Evie</option>
+              <option>Hoy</option>
+              <option>Westray</option>
+              <option>Sanday</option>
+              <option>Shapinsay</option>
+              <option>Rousay</option>
+              <option>South Ronaldsay</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="f-note">Short note</label>
+            <textarea id="f-note" placeholder="Why is it worth a visit?"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="f-maps">Google Maps link</label>
+            <div class="field-hint">Optional — leave blank and we'll build one from the name and area.</div>
+            <input type="url" id="f-maps" placeholder="https://maps.google.com/...">
+          </div>
+
+          <div class="field">
+            <label for="f-cost">Cost guide</label>
+            <select id="f-cost">
+              <option value="">Not sure</option>
+              <option>Free</option>
+              <option>£</option>
+              <option>££</option>
+              <option>£££</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Booking needed</label>
+            <div class="pill-select" data-pill-group="booking">
+              <div class="pill-option" data-value="No">No</div>
+              <div class="pill-option" data-value="Recommended">Recommended</div>
+              <div class="pill-option" data-value="Required">Required</div>
+              <div class="pill-option selected" data-value="Not sure">Not sure</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Good for</label>
+            <div class="pill-select" data-pill-group="bestFor">
+              <div class="pill-option" data-value="Families">Families</div>
+              <div class="pill-option" data-value="Older visitors">Older visitors</div>
+              <div class="pill-option" data-value="Quick stop">Quick stop</div>
+              <div class="pill-option" data-value="Rainy day">Rainy day</div>
+              <div class="pill-option" data-value="Scenic">Scenic</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-phone">Phone (optional)</label>
+            <input type="tel" id="f-phone" placeholder="01856 000000">
+          </div>
+
+          <div class="field">
+            <label for="f-website">Website (optional)</label>
+            <input type="url" id="f-website" placeholder="https://...">
+          </div>
+
+          <button type="submit" class="submit-btn">Add this place</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-section="map"><span class="nav-icon">🗺️</span><span class="nav-label">Map</span></button>
+    <button class="nav-btn" data-section="eat"><span class="nav-icon">🍽️</span><span class="nav-label">Eat</span></button>
+    <button class="nav-btn" data-section="see"><span class="nav-icon">📍</span><span class="nav-label">See</span></button>
+    <button class="nav-btn" data-section="travel"><span class="nav-icon">⛴️</span><span class="nav-label">Travel</span></button>
+    <button class="nav-btn" data-section="useful"><span class="nav-icon">ℹ️</span><span class="nav-label">Useful</span></button>
+    <button class="nav-btn" data-section="add"><span class="nav-icon">➕</span><span class="nav-label">Add</span></button>
+  </nav>
+
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
