@@ -1,0 +1,63 @@
+name: Deploy Pages
+
+on:
+  push:
+    branches:
+      - claude/site-visibility-check-w9jsfo
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mortgage-calculator/package-lock.json
+
+      - name: Install calculator dependencies
+        working-directory: mortgage-calculator
+        run: npm ci
+
+      - name: Build calculator (static export)
+        working-directory: mortgage-calculator
+        run: npm run build
+
+      - name: Assemble Pages site
+        run: |
+          set -e
+          rm -rf dist
+          mkdir -p dist
+          # Orkney Trip Companion — served at the site root.
+          cp -r index.html css js vendor dist/
+          # Mortgage overpayment calculator — served at /mortgage-calculator/.
+          mkdir -p dist/mortgage-calculator
+          cp -r mortgage-calculator/out/. dist/mortgage-calculator/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
