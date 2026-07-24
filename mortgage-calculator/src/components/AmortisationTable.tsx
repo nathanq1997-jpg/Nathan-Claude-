@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { ChevronDown, Table2 } from "lucide-react";
 import { formatMonthYear } from "@/lib/dates";
 import { formatCurrency } from "@/lib/format";
 import type { AmortisationRow } from "@/lib/types";
@@ -41,8 +42,8 @@ export function AmortisationTable({ schedule }: { schedule: AmortisationRow[] })
   return (
     <Card>
       <button type="button" onClick={() => setOpen((o) => !o)} className="flex w-full items-center justify-between text-left">
-        <SectionHeading title="Monthly breakdown" subtitle="See exactly how each payment is applied." />
-        <span className="text-slate-400 text-sm">{open ? "Hide" : "Show"}</span>
+        <SectionHeading title="Monthly breakdown" subtitle="See exactly how each payment is applied." icon={Table2} />
+        <ChevronDown size={18} className={`flex-none text-slate-400 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
 
       {open && (
@@ -51,14 +52,14 @@ export function AmortisationTable({ schedule }: { schedule: AmortisationRow[] })
             <button
               type="button"
               onClick={() => setView("yearly")}
-              className={`rounded-full px-3 py-1 ${view === "yearly" ? "bg-white text-teal-700 shadow-sm dark:bg-slate-700 dark:text-teal-400" : "text-slate-500 dark:text-slate-400"}`}
+              className={`rounded-full px-3 py-1 ${view === "yearly" ? "bg-white text-emerald-700 shadow-sm dark:bg-slate-700 dark:text-emerald-400" : "text-slate-500 dark:text-slate-400"}`}
             >
               Yearly summary
             </button>
             <button
               type="button"
               onClick={() => setView("monthly")}
-              className={`rounded-full px-3 py-1 ${view === "monthly" ? "bg-white text-teal-700 shadow-sm dark:bg-slate-700 dark:text-teal-400" : "text-slate-500 dark:text-slate-400"}`}
+              className={`rounded-full px-3 py-1 ${view === "monthly" ? "bg-white text-emerald-700 shadow-sm dark:bg-slate-700 dark:text-emerald-400" : "text-slate-500 dark:text-slate-400"}`}
             >
               Monthly view
             </button>
@@ -84,7 +85,7 @@ export function AmortisationTable({ schedule }: { schedule: AmortisationRow[] })
                         <td className="py-1.5 px-2 font-medium text-slate-700 dark:text-slate-200">{row.year}</td>
                         <td className="py-1.5 px-2 tabular-nums text-slate-500 dark:text-slate-400">{formatCurrency(row.openingBalance)}</td>
                         <td className="py-1.5 px-2 tabular-nums text-slate-500 dark:text-slate-400">{formatCurrency(row.totalContractual)}</td>
-                        <td className="py-1.5 px-2 tabular-nums text-teal-700 dark:text-teal-400">{formatCurrency(row.totalOverpayment)}</td>
+                        <td className="py-1.5 px-2 tabular-nums text-emerald-700 dark:text-emerald-400">{formatCurrency(row.totalOverpayment)}</td>
                         <td className="py-1.5 px-2 tabular-nums text-slate-500 dark:text-slate-400">{formatCurrency(row.totalInterest)}</td>
                         <td className="py-1.5 px-2 tabular-nums text-slate-500 dark:text-slate-400">{formatCurrency(row.totalCapital)}</td>
                         <td className="py-1.5 px-2 tabular-nums font-medium text-slate-800 dark:text-slate-100">{formatCurrency(row.closingBalance)}</td>
@@ -95,7 +96,7 @@ export function AmortisationTable({ schedule }: { schedule: AmortisationRow[] })
                         <td className="py-1.5 px-2 font-medium text-slate-700 dark:text-slate-200">{formatMonthYear(row.date)}</td>
                         <td className="py-1.5 px-2 tabular-nums text-slate-500 dark:text-slate-400">{formatCurrency(row.openingBalance, true)}</td>
                         <td className="py-1.5 px-2 tabular-nums text-slate-500 dark:text-slate-400">{formatCurrency(row.contractualPayment, true)}</td>
-                        <td className="py-1.5 px-2 tabular-nums text-teal-700 dark:text-teal-400">{formatCurrency(row.overpayment, true)}</td>
+                        <td className="py-1.5 px-2 tabular-nums text-emerald-700 dark:text-emerald-400">{formatCurrency(row.overpayment, true)}</td>
                         <td className="py-1.5 px-2 tabular-nums text-slate-500 dark:text-slate-400">{formatCurrency(row.interest, true)}</td>
                         <td className="py-1.5 px-2 tabular-nums text-slate-500 dark:text-slate-400">{formatCurrency(row.capitalRepaid, true)}</td>
                         <td className="py-1.5 px-2 tabular-nums font-medium text-slate-800 dark:text-slate-100">{formatCurrency(row.closingBalance, true)}</td>

@@ -55,7 +55,7 @@ export function SliderInput({
             max={max}
             step={step}
             onChange={(e) => handleNumberChange(e.target.value)}
-            className={`w-24 rounded-lg border border-slate-300 bg-white px-2 py-1 text-right font-semibold tabular-nums text-slate-900 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/30 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-50 ${
+            className={`w-24 rounded-lg border border-slate-300 bg-white px-2 py-1 text-right font-semibold tabular-nums text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-50 ${
               size === "lg" ? "text-lg" : "text-sm"
             }`}
           />

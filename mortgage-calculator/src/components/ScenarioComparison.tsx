@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { GitCompareArrows, TrendingDown } from "lucide-react";
 import { formatMonthYear } from "@/lib/dates";
 import { formatCurrency, formatYearsMonths } from "@/lib/format";
 import type { ScenarioResult } from "@/lib/types";
@@ -32,10 +33,10 @@ function ScenarioCard({
     <button
       type="button"
       onClick={onClick}
-      className={`min-w-[10.5rem] flex-shrink-0 rounded-xl border p-3 text-left transition-colors sm:min-w-0 ${
+      className={`lift-on-hover min-w-[10.5rem] flex-shrink-0 rounded-xl border p-3 text-left sm:min-w-0 ${
         active
-          ? "border-teal-600 bg-teal-50 dark:border-teal-400 dark:bg-teal-950/40"
-          : "border-slate-200 bg-white hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800/60"
+          ? "border-emerald-600 bg-emerald-50 shadow-sm dark:border-emerald-400 dark:bg-emerald-950/40"
+          : "border-slate-200 bg-white hover:border-slate-300 hover:shadow-sm dark:border-slate-700 dark:bg-slate-800/60"
       }`}
     >
       <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{title}</p>
@@ -49,7 +50,10 @@ function ScenarioCard({
         </div>
         <div className="flex justify-between gap-2">
           <dt className="text-slate-500 dark:text-slate-400">Interest saved</dt>
-          <dd className="font-medium text-teal-700 dark:text-teal-400">{formatCurrency(scenario.interestSaved)}</dd>
+          <dd className="inline-flex items-center gap-0.5 font-medium text-emerald-700 dark:text-emerald-400">
+            {scenario.interestSaved > 0 && <TrendingDown size={11} strokeWidth={2.5} />}
+            {formatCurrency(scenario.interestSaved)}
+          </dd>
         </div>
         <div className="flex justify-between gap-2">
           <dt className="text-slate-500 dark:text-slate-400">Mortgage-free</dt>
@@ -70,7 +74,11 @@ export function ScenarioComparison({
 }: ScenarioComparisonProps) {
   return (
     <Card>
-      <SectionHeading title="Compare overpayment scenarios" subtitle="Tap a card to load it into the calculator above." />
+      <SectionHeading
+        title="Compare overpayment scenarios"
+        subtitle="Tap a card to load it into the calculator above."
+        icon={GitCompareArrows}
+      />
       <div className="-mx-1 flex gap-3 overflow-x-auto px-1 pb-2 sm:grid sm:grid-cols-3 sm:overflow-visible lg:grid-cols-4">
         {presetScenarios.map((scenario) => (
           <ScenarioCard

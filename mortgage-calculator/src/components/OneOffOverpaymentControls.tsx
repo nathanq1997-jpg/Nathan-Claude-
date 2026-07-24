@@ -1,5 +1,6 @@
 "use client";
 
+import { Banknote } from "lucide-react";
 import { formatCurrency } from "@/lib/format";
 import type { MortgageInputs, OneOffTiming } from "@/lib/types";
 import { Card, SectionHeading } from "./Card";
@@ -26,13 +27,13 @@ export function OneOffOverpaymentControls({ inputs, onChange }: OneOffOverpaymen
 
   return (
     <Card>
-      <SectionHeading title="One-off lump sum" subtitle="Add an optional single extra payment." />
+      <SectionHeading title="One-off lump sum" subtitle="Add an optional single extra payment." icon={Banknote} />
       <label className="mb-3 flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300">
         <input
           type="checkbox"
           checked={enabled}
           onChange={(e) => onChange({ oneOff: e.target.checked ? { amount: 1000, timing: "now", customMonth: 12 } : null })}
-          className="h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500"
+          className="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
         />
         Add a one-off overpayment
       </label>
@@ -50,7 +51,7 @@ export function OneOffOverpaymentControls({ inputs, onChange }: OneOffOverpaymen
                 step={50}
                 value={inputs.oneOff.amount}
                 onChange={(e) => setOneOff({ amount: Number(e.target.value) || 0 })}
-                className="w-32 rounded-lg border border-slate-300 bg-white px-2 py-1 text-right font-semibold tabular-nums text-slate-900 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/30 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-50"
+                className="w-32 rounded-lg border border-slate-300 bg-white px-2 py-1 text-right font-semibold tabular-nums text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-50"
               />
             </div>
           </div>
@@ -67,7 +68,7 @@ export function OneOffOverpaymentControls({ inputs, onChange }: OneOffOverpaymen
                     onClick={() => setOneOff({ timing: option.value })}
                     className={`rounded-full px-3 py-1.5 text-sm font-medium ${
                       active
-                        ? "bg-teal-600 text-white"
+                        ? "bg-emerald-600 text-white"
                         : "bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200"
                     }`}
                   >
@@ -85,7 +86,7 @@ export function OneOffOverpaymentControls({ inputs, onChange }: OneOffOverpaymen
                   max={480}
                   value={inputs.oneOff.customMonth}
                   onChange={(e) => setOneOff({ customMonth: Number(e.target.value) || 1 })}
-                  className="w-20 rounded-lg border border-slate-300 bg-white px-2 py-1 text-right font-semibold tabular-nums text-slate-900 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/30 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-50"
+                  className="w-20 rounded-lg border border-slate-300 bg-white px-2 py-1 text-right font-semibold tabular-nums text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-50"
                 />
               </div>
             )}

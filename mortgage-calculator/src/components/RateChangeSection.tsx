@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CalendarClock, ChevronDown } from "lucide-react";
 import { standardMonthlyPayment } from "@/lib/mortgage";
 import { formatCurrency } from "@/lib/format";
 import type { MortgageInputs } from "@/lib/types";
@@ -19,8 +20,8 @@ export function RateChangeSection({ inputs, onChange }: { inputs: MortgageInputs
   return (
     <Card>
       <button type="button" onClick={() => setOpen((o) => !o)} className="flex w-full items-center justify-between text-left">
-        <SectionHeading title="Future rate changes" subtitle="Optional — plan for when your fixed rate ends." />
-        <span className="text-slate-400 text-sm">{open ? "Hide" : "Show"}</span>
+        <SectionHeading title="Future rate changes" subtitle="Optional — plan for when your fixed rate ends." icon={CalendarClock} />
+        <ChevronDown size={18} className={`flex-none text-slate-400 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
 
       {open && (
@@ -30,7 +31,7 @@ export function RateChangeSection({ inputs, onChange }: { inputs: MortgageInputs
               type="checkbox"
               checked={rateChange.enabled}
               onChange={(e) => onChange({ rateChange: { ...rateChange, enabled: e.target.checked } })}
-              className="h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500"
+              className="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
             />
             Include a future rate change in the calculation
           </label>
@@ -42,7 +43,7 @@ export function RateChangeSection({ inputs, onChange }: { inputs: MortgageInputs
                 type="date"
                 value={rateChange.currentRateEndDate}
                 onChange={(e) => onChange({ rateChange: { ...rateChange, currentRateEndDate: e.target.value } })}
-                className="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm text-slate-900 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/30 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-50"
+                className="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-50"
               />
             </div>
             <div>
@@ -56,7 +57,7 @@ export function RateChangeSection({ inputs, onChange }: { inputs: MortgageInputs
                   min={0}
                   value={rateChange.futureRatePercent}
                   onChange={(e) => onChange({ rateChange: { ...rateChange, futureRatePercent: Number(e.target.value) || 0 } })}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm text-slate-900 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/30 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-50"
+                  className="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-50"
                 />
                 <span className="text-slate-400 text-sm">%</span>
               </div>
