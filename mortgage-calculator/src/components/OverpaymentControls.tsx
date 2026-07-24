@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Check, SlidersHorizontal } from "lucide-react";
 import { percentOfBalanceAnnualToMonthlyAmount, percentOfPaymentToAmount, standardMonthlyPayment } from "@/lib/mortgage";
 import { formatCurrency } from "@/lib/format";
 import type { MortgageInputs, OverpaymentMethod } from "@/lib/types";
@@ -39,15 +40,25 @@ export function OverpaymentControls({ inputs, onChange }: OverpaymentControlsPro
 
   return (
     <Card>
-      <SectionHeading title="Monthly overpayment" subtitle="The main lever — drag the slider and watch the results update." />
+      <SectionHeading
+        title="Monthly overpayment"
+        subtitle="The main lever — drag the slider and watch the results update."
+        icon={SlidersHorizontal}
+      />
 
-      <label className="mb-4 flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300">
-        <input
-          type="checkbox"
-          checked={usePercentage}
-          onChange={(e) => setUsePercentage(e.target.checked)}
-          className="h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500"
-        />
+      <label className="mb-4 flex cursor-pointer items-center gap-2.5 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <span
+          onClick={() => setUsePercentage((v) => !v)}
+          className={`relative inline-flex h-5 w-9 flex-none items-center rounded-full pl-0.5 transition-colors ${
+            usePercentage ? "bg-emerald-600" : "bg-slate-300 dark:bg-slate-600"
+          }`}
+        >
+          <span
+            className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${
+              usePercentage ? "translate-x-4" : "translate-x-0"
+            }`}
+          />
+        </span>
         Set overpayment as a percentage
       </label>
 
@@ -57,14 +68,14 @@ export function OverpaymentControls({ inputs, onChange }: OverpaymentControlsPro
             <button
               type="button"
               onClick={() => setPercentMode("payment")}
-              className={`rounded-full px-3 py-1 font-medium ${percentMode === "payment" ? "bg-teal-600 text-white" : "bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200"}`}
+              className={`rounded-full px-3 py-1 font-medium ${percentMode === "payment" ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200"}`}
             >
               % of monthly payment
             </button>
             <button
               type="button"
               onClick={() => setPercentMode("balance-annual")}
-              className={`rounded-full px-3 py-1 font-medium ${percentMode === "balance-annual" ? "bg-teal-600 text-white" : "bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200"}`}
+              className={`rounded-full px-3 py-1 font-medium ${percentMode === "balance-annual" ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200"}`}
             >
               % of balance per year
             </button>
@@ -77,7 +88,7 @@ export function OverpaymentControls({ inputs, onChange }: OverpaymentControlsPro
           />
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
             Equivalent to{" "}
-            <span className="font-semibold text-teal-700 dark:text-teal-400">
+            <span className="font-semibold text-emerald-700 dark:text-emerald-400">
               {formatCurrency(inputs.monthlyOverpayment, true)}
             </span>{" "}
             per month.
@@ -145,16 +156,25 @@ function MethodOption({
     <button
       type="button"
       onClick={() => onSelect({ overpaymentMethod: method })}
-      className={`flex-1 rounded-xl border p-3 text-left transition-colors ${
+      className={`lift-on-hover flex-1 rounded-xl border p-3 text-left ${
         active
-          ? "border-teal-600 bg-teal-50 dark:border-teal-400 dark:bg-teal-950/40"
+          ? "border-emerald-600 bg-emerald-50 shadow-sm dark:border-emerald-400 dark:bg-emerald-950/40"
           : "border-slate-200 bg-white hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800/60"
       }`}
     >
-      <p className={`text-sm font-semibold ${active ? "text-teal-800 dark:text-teal-300" : "text-slate-800 dark:text-slate-100"}`}>
-        {title}
-      </p>
-      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{description}</p>
+      <span className="flex items-center gap-1.5">
+        <span
+          className={`flex h-4 w-4 flex-none items-center justify-center rounded-full ${
+            active ? "bg-emerald-600 text-white" : "border border-slate-300 dark:border-slate-500"
+          }`}
+        >
+          {active && <Check size={11} strokeWidth={3} />}
+        </span>
+        <span className={`text-sm font-semibold ${active ? "text-emerald-800 dark:text-emerald-300" : "text-slate-800 dark:text-slate-100"}`}>
+          {title}
+        </span>
+      </span>
+      <p className="mt-0.5 pl-6 text-xs text-slate-500 dark:text-slate-400">{description}</p>
     </button>
   );
 }

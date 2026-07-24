@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { House, Info } from "lucide-react";
 import { useMortgageInputs } from "@/hooks/useMortgageInputs";
 import {
   calculateAllowanceSchedule,
@@ -42,11 +43,18 @@ export function CalculatorApp() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
-      <header className="mb-5">
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-50 sm:text-3xl">Mortgage overpayment calculator</h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-          See how much interest and time you could save by overpaying your mortgage.
-        </p>
+      <header className="mb-6 flex items-start gap-3 sm:gap-4">
+        <span className="mt-0.5 flex h-11 w-11 flex-none items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-500 text-white shadow-md shadow-emerald-600/20 sm:h-12 sm:w-12">
+          <House size={22} strokeWidth={2.25} />
+        </span>
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-3xl">
+            Mortgage overpayment calculator
+          </h1>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            See how much interest and time you could save by overpaying your mortgage.
+          </p>
+        </div>
       </header>
 
       <div className="mb-4">
@@ -113,10 +121,13 @@ export function CalculatorApp() {
         </div>
       </div>
 
-      <footer className="mt-8 border-t border-slate-200 pt-4 text-xs text-slate-400 dark:border-slate-700">
-        This calculator provides estimates only and does not constitute financial advice. Actual lender calculations,
-        interest rates, early repayment charges and overpayment rules may differ. Check your mortgage offer or speak
-        to your lender before making changes.
+      <footer className="mt-8 flex items-start gap-2 border-t border-slate-200 pt-4 text-xs text-slate-400 dark:border-slate-700">
+        <Info size={14} className="mt-0.5 flex-none" />
+        <p>
+          This calculator provides estimates only and does not constitute financial advice. Actual lender calculations,
+          interest rates, early repayment charges and overpayment rules may differ. Check your mortgage offer or speak
+          to your lender before making changes.
+        </p>
       </footer>
     </div>
   );

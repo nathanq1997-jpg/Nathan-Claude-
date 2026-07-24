@@ -1,5 +1,6 @@
 "use client";
 
+import { Landmark } from "lucide-react";
 import { standardMonthlyPayment } from "@/lib/mortgage";
 import { formatCurrency } from "@/lib/format";
 import type { MortgageInputs } from "@/lib/types";
@@ -23,7 +24,11 @@ export function MortgageInputsPanel({ inputs, onChange }: MortgageInputsPanelPro
 
   return (
     <Card>
-      <SectionHeading title="Your mortgage" subtitle="These pre-fill with example figures — edit anything." />
+      <SectionHeading
+        title="Your mortgage"
+        subtitle="These pre-fill with example figures — edit anything."
+        icon={Landmark}
+      />
       <div className="flex flex-col gap-5">
         <SliderInput
           label="Mortgage balance"
@@ -68,7 +73,7 @@ export function MortgageInputsPanel({ inputs, onChange }: MortgageInputsPanelPro
                   const raw = e.target.value;
                   onChange({ monthlyPaymentOverride: raw === "" ? 0 : Number(raw) });
                 }}
-                className="w-24 rounded-lg border border-slate-300 bg-white px-2 py-1 text-right text-sm font-semibold tabular-nums text-slate-900 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/30 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-50"
+                className="w-24 rounded-lg border border-slate-300 bg-white px-2 py-1 text-right text-sm font-semibold tabular-nums text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-50"
               />
             </div>
           </div>
@@ -81,7 +86,7 @@ export function MortgageInputsPanel({ inputs, onChange }: MortgageInputsPanelPro
           {hasOverride && Math.abs(diff) > 0.01 && (
             <p
               className={`mt-1 text-xs font-medium ${
-                diff > 0 ? "text-teal-600 dark:text-teal-400" : "text-amber-600 dark:text-amber-400"
+                diff > 0 ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"
               }`}
             >
               Your payment is {formatCurrency(Math.abs(diff), true)} {diff > 0 ? "above" : "below"} the calculated
@@ -92,7 +97,7 @@ export function MortgageInputsPanel({ inputs, onChange }: MortgageInputsPanelPro
             <button
               type="button"
               onClick={() => onChange({ monthlyPaymentOverride: null })}
-              className="mt-1.5 text-xs font-medium text-teal-700 underline decoration-dotted underline-offset-2 hover:text-teal-800 dark:text-teal-400"
+              className="mt-1.5 text-xs font-medium text-emerald-700 underline decoration-dotted underline-offset-2 hover:text-emerald-800 dark:text-emerald-400"
             >
               Use calculated amount
             </button>
